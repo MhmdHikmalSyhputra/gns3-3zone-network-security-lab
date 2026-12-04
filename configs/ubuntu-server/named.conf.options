@@ -1,0 +1,18 @@
+
+acl internal-network {
+	192.168.21.0/29;
+	192.168.21.8/29;
+}
+
+
+options {
+    directory "/var/cache/bind";
+    recursion yes;
+    allow-query { internal-network;};
+    forwarders {
+        8.8.8.8;
+        1.1.1.1;
+    };
+    dnssec-validation auto;
+    listen-on { 127.0.0.1; 192.168.21.21; };
+}

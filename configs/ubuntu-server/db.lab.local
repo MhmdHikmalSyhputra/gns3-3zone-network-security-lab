@@ -1,0 +1,16 @@
+#/etc/bind/db.lab.local - > Forward File
+$TTL    604800
+@       IN      SOA     ns1.lab.local. admin.lab.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      ns1.lab.local.
+ns1     IN      A       192.168.21.21
+portal  IN      A       192.168.21.21
+admin   IN      A       192.168.21.2
+
+
+
